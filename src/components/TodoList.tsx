@@ -121,7 +121,7 @@ export default function TodoList() {
               {Array.from({ length: limit }).map((_, i) => (
                 <div
                   key={i}
-                  className="h-10 rounded-xl bg-slate-100 animate-pulse"
+                  className="h-10 rounded-xl bg-linear-to-br from-slate-300 to-slate-100 animate-pulse"
                 />
               ))}
             </div>
