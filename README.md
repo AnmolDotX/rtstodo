@@ -1,4 +1,68 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# RTS Todo Dashboard
+
+A clean, minimal todo dashboard built for the **RoundTechSquare Frontend Internship Assignment**.
+
+## Tech Stack
+
+- **Next.js 16** (App Router)
+- **TanStack Query v5** — data fetching, caching, loading/error states
+- **Tailwind CSS v4** — utility-first styling
+- **TypeScript**
+
+## Features
+
+| Feature       | Details                                                            |
+| ------------- | ------------------------------------------------------------------ |
+| Fetch todos   | `GET /todos?_page=<n>&_limit=10` via TanStack Query                |
+| Query keys    | `['todos', page]` — each page is independently cached              |
+| Loading state | Skeleton shimmer rows while fetching                               |
+| Error state   | Inline error message on fetch failure                              |
+| Pagination    | Previous / Next buttons · current page / total displayed           |
+| Toggle status | Click the circle to toggle completed — instant optimistic UI       |
+| Add todo      | Input field adds a new todo locally to the top of the current page |
+
+## Folder Structure
+
+```
+src/
+├── app/
+│   ├── layout.tsx       # Root layout — wraps children in QueryProvider
+│   ├── page.tsx         # Entry page — renders <TodoList />
+│   └── globals.css
+├── components/
+│   ├── TodoList.tsx     # Smart container — manages page/toggle/local state
+│   ├── TodoItem.tsx     # Single todo row
+│   ├── AddTodo.tsx      # Controlled input form
+│   └── Pagination.tsx   # Prev / Next / page indicator
+├── hooks/
+│   └── useTodos.ts      # TanStack Query hook — fetchTodos(page)
+├── lib/
+│   └── api.ts           # fetch wrapper for jsonplaceholder API
+├── providers/
+│   └── QueryProvider.tsx # Client-side QueryClientProvider wrapper
+└── types/
+    └── todo.ts          # Todo interface
+```
+
+## Getting Started
+
+```bash
+# Install dependencies
+pnpm install
+
+# Start dev server
+pnpm dev
+```
+
+Open [http://localhost:3000](http://localhost:3000).
+
+## API
+
+```
+https://jsonplaceholder.typicode.com/todos?_page=1&_limit=10
+```
+
+10 items per page · 200 total todos · 20 pages.
 
 ## Getting Started
 
