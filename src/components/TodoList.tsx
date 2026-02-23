@@ -31,15 +31,16 @@ export default function TodoList() {
     }));
 
   const apiStart = Math.max(0, virtualStart - n);
-  const apiLimit = Math.max(
-    0,
-    Math.min(virtualEnd, n + TOTAL_API_TODOS) - Math.max(virtualStart, n),
+
+  const apiFetchLimit = Math.min(
+    limit,
+    Math.max(0, TOTAL_API_TODOS - apiStart),
   );
 
   const { data, isLoading, isError } = useTodos(
     apiStart,
-    apiLimit,
-    apiLimit > 0,
+    apiFetchLimit,
+    apiFetchLimit > 0,
   );
 
   function handleToggle(id: number) {
@@ -62,7 +63,8 @@ export default function TodoList() {
     setPage(1);
   }
 
-  const apiTodos: Todo[] = (data ?? []).map((t) => ({
+  const slotsForApi = limit - localSlice.length;
+  const apiTodos: Todo[] = (data ?? []).slice(0, slotsForApi).map((t) => ({
     ...t,
     completed: t.id in toggled ? toggled[t.id] : t.completed,
   }));
